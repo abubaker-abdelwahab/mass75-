@@ -1,4 +1,4 @@
-const CACHE='mass75-v3';
+const CACHE='mass75-v4';
 const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./chest-press.svg", "./lat-pulldown.svg", "./leg-press.svg", "./leg-curl.svg", "./shoulder-press.svg", "./plank.svg", "./goblet-squat.svg", "./cable-row.svg", "./incline-press.svg", "./leg-extension.svg", "./biceps-curl.svg", "./triceps-pushdown.svg", "./meal-breakfast.svg", "./meal-snack.svg", "./meal-main.svg", "./meal-mass.svg", "./meal-lunch.svg", "./meal-preworkout.svg", "./meal-postworkout.svg"];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
