@@ -35,6 +35,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 .video-modal.show{display:flex}.video-box{width:min(100%,720px);background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;margin-top:12px;background:#000;border-radius:12px;overflow:hidden}
 .video-frame iframe{width:100%;height:100%;border:0}
+.check input{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -53,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </header>
 <main class="wrap">
 <nav>
- <button class="active" data-tab="home">الرئيسية</button><button data-tab="food">التغذية</button><button data-tab="workout">التمارين</button><button data-tab="reminders">التنبيهات</button><button data-tab="tracking">متابعة الوزن</button>
+ <button class="active" data-tab="home">الرئيسية</button><button data-tab="food">التغذية</button><button data-tab="workout">التمارين</button><button data-tab="reminders">التنبيهات</button><button data-tab="tracking">متابعة الوزن</button><button data-tab="smart">الخطة الذكية</button>
 </nav>
 
 <section id="home" class="active">
@@ -150,7 +151,44 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
  </div>
  <div class="card">
   <h2>قاعدة المتابعة</h2>
-  <p>زن نفسك صباحاً بعد دخول الحمام وقبل الأكل، ويفضل 3 مرات أسبوعياً. قارن متوسط الأسبوع بمتوسط الأسبوع السابق، ولا تتخذ قراراً بناءً على قراءة يوم واحد.</p>
+  <p>النظام الحالي مضبوط على التسجيل اليومي. استخدم صفحة «الخطة الذكية» لإضافة قياس كل صباح ومراجعة الاقتراحات الأسبوعية.</p>
+ </div>
+</section>
+
+<section id="smart">
+ <div class="card">
+  <h2>الخطة الذكية – نمط زيادة أسرع</h2>
+  <p>الإعدادات المعتمدة: تسجيل الوزن يومياً، وزيادة أسرع نسبياً، مع انتظار موافقتك قبل تغيير السعرات أو تعديل البرنامج. الهدف المقترح 300–450 غراماً أسبوعياً، وليس زيادة مفرطة.</p>
+  <div class="grid">
+   <div><div class="small">السعرات المعتمدة حالياً</div><div class="stat" id="smartCalories">2550</div><div class="small">سعرة/يوم</div></div>
+   <div><div class="small">متوسط آخر 7 أيام</div><div class="stat" id="avgWeight">—</div><div class="small">كغ</div></div>
+   <div><div class="small">التغير الأسبوعي</div><div class="stat" id="weeklyChange">—</div><div class="small">كغ</div></div>
+   <div><div class="small">محيط الخصر</div><div class="stat" id="waistNow">—</div><div class="small">سم</div></div>
+  </div>
+  <div id="smartAdvice" class="notice" style="margin-top:12px">سجّل وزنك يومياً لتظهر التوصية الأسبوعية.</div>
+ </div>
+ <div class="card">
+  <h2>تسجيل يومي</h2>
+  <label>وزنك صباحاً (كغ)</label><input id="dailyWeight" type="number" min="30" max="200" step="0.1" placeholder="مثلاً 63.2">
+  <label>محيط الخصر (سم) – اختياري، مرة أسبوعياً</label><input id="dailyWaist" type="number" min="40" max="200" step="0.1" placeholder="مثلاً 78">
+  <label class="check"><input type="checkbox" id="calorieAdherence"> التزمت تقريباً بالسعرات المستهدفة اليوم</label>
+  <button class="btn primary" id="saveDaily">حفظ قياس اليوم</button>
+  <p class="small">قِس صباحاً بعد الحمام وقبل الطعام، وفي ظروف متشابهة. إدخال اليوم نفسه مرة أخرى يستبدل قياسه السابق.</p>
+ </div>
+ <div class="card">
+  <h2>تسجيل إنجاز التمرين</h2>
+  <label>التمرين</label><select id="exerciseName"><option>Chest Press Machine</option><option>Lat Pulldown</option><option>Leg Press</option><option>Seated Leg Curl</option><option>Shoulder Press Machine</option><option>Plank</option><option>Goblet Squat</option><option>Seated Cable Row</option><option>Incline Chest Press</option><option>Leg Extension</option><option>Biceps Curl</option><option>Triceps Pushdown</option></select>
+  <div class="grid"><div><label>الوزن المستخدم (كغ، أو 0 لتمرين البلانك)</label><input id="exerciseLoad" type="number" min="0" max="500" step="0.5" placeholder="مثلاً 10"></div><div><label>التكرارات في الجولة</label><input id="exerciseReps" type="number" min="1" max="100" step="1" placeholder="مثلاً 12"></div></div>
+  <button class="btn primary" id="saveExercise">حفظ الإنجاز</button>
+  <div id="exerciseHistory" style="margin-top:10px"></div>
+ </div>
+ <div class="card">
+  <h2>مراجعة الأسبوع والموافقة</h2>
+  <p>يقارن التطبيق متوسط آخر 7 أيام بالسبعة السابقة. لا يغيّر السعرات أو التمارين دون موافقتك.</p>
+  <div id="proposalBox" class="muted">ستظهر التوصية بعد توفر قياسات كافية.</div>
+  <button class="btn primary" id="approveProposal" disabled>موافقة وتطبيق التعديل</button>
+  <button class="btn" id="rejectProposal" disabled>رفض التعديل</button>
+  <p class="small">الاقتراح الغذائي لا يُصدر إلا عند توفر بيانات كافية. إذا كان الوزن يرتفع بسرعة كبيرة، يطلب التطبيق مراجعة الاتجاه والخصر بدلاً من دفعك لزيادة أسرع. لا يغيّر البرنامج الرياضي تلقائياً؛ يعرض اقتراح التقدم عند تحقق الأداء الصحيح.</p>
  </div>
 </section>
 
@@ -204,7 +242,7 @@ $('#enableNotif').onclick=async()=>{
 $('#saveReminders').onclick=()=>{schedule();$('#notifStatus').textContent='تم حفظ المواعيد لهذه الجلسة. اترك التطبيق مفتوحاً حتى تعمل التنبيهات.'};
 const savedTimes=JSON.parse(localStorage.getItem('reminderTimes')||'null');if(savedTimes){savedTimes.forEach(([id,v])=>{if($( '#'+id))$('#'+id).value=v});}
 function history(){const a=JSON.parse(localStorage.getItem('weights')||'[]');$('#weightHistory').innerHTML=a.length?'<h3>سجل الوزن</h3>'+a.slice().reverse().map(x=>`<div class="item row"><span>${x.date}</span><b>${x.w} كغ</b></div>`).join(''):'<p class="muted">لم تسجل وزناً بعد.</p>';if(a.length)$('#currentTop').textContent=a[a.length-1].w+' كغ'}
-$('#addWeight').onclick=()=>{const w=Number($('#weightInput').value);if(!w||w<30||w>200){alert('أدخل وزناً صحيحاً');return;}const a=JSON.parse(localStorage.getItem('weights')||'[]');a.push({w,date:new Date().toLocaleDateString('ar-LY')});localStorage.setItem('weights',JSON.stringify(a));$('#weightInput').value='';history()};
+$('#addWeight').onclick=()=>{const w=Number($('#weightInput').value);if(!w||w<30||w>200){alert('أدخل وزناً صحيحاً');return;}const a=JSON.parse(localStorage.getItem('weights')||'[]');a.push({w,date:new Date().toLocaleDateString('ar-LY')});localStorage.setItem('weights',JSON.stringify(a));const sd=getArr('smartDaily'),dt=isoToday(),ix=sd.findIndex(x=>x.date===dt);if(ix>=0)sd[ix].w=w;else sd.push({date:dt,w,waist:null,adherent:false});localStorage.setItem('smartDaily',JSON.stringify(sd));$('#weightInput').value='';history();refreshSmart()};
 history();
 
 const videoModal=$('#videoModal'),videoFrame=$('#exerciseVideo');
@@ -217,6 +255,41 @@ document.querySelectorAll('.video-btn').forEach(btn=>btn.addEventListener('click
 function closeVideo(){videoFrame.src='';videoModal.classList.remove('show');videoModal.setAttribute('aria-hidden','true')}
 $('#closeVideo').addEventListener('click',closeVideo);
 videoModal.addEventListener('click',e=>{if(e.target===videoModal)closeVideo()});
+
+
+// Smart plan: fast-but-controlled weight gain, daily weigh-ins, approval-required changes.
+const SMART={initialCalories:2550,targetMin:0.30,targetMax:0.45,highLimit:0.60};
+const getArr=k=>JSON.parse(localStorage.getItem(k)||'[]');
+const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dailyRows(){return getArr('smartDaily').sort((a,b)=>a.date.localeCompare(b.date))}
+function mean(a){return a.length?a.reduce((s,x)=>s+x.w,0)/a.length:null}
+function smartMetrics(){
+ const a=dailyRows(), today=isoToday(), recent=a.filter(x=>(new Date(today+'T12:00:00')-new Date(x.date+'T12:00:00'))/86400000<7), prior=a.filter(x=>{let d=(new Date(today+'T12:00:00')-new Date(x.date+'T12:00:00'))/86400000;return d>=7&&d<14});
+ const avg=recent.length>=3?mean(recent):null, old=prior.length>=3?mean(prior):null, change=avg!==null&&old!==null?avg-old:null;
+ return {a,recent,prior,avg,change};
+}
+function refreshSmart(){
+ const m=smartMetrics(), calories=Number(localStorage.getItem('smartCalories')||SMART.initialCalories);
+ $('#smartCalories').textContent=calories;
+ $('#avgWeight').textContent=m.avg===null?'—':m.avg.toFixed(2);
+ $('#weeklyChange').textContent=m.change===null?'—':(m.change>=0?'+':'')+m.change.toFixed(2);
+ const waists=m.a.filter(x=>x.waist).slice(-2);$('#waistNow').textContent=waists.length?Number(waists[waists.length-1].waist).toFixed(1):'—';
+ let advice='سجّل قياساتك يومياً. نحتاج متوسطات أسبوعين قبل اقتراح تغيير السعرات.';
+ if(m.change!==null){if(m.change<SMART.targetMin)advice='الزيادة أقل من النطاق المستهدف. إذا كان التزامك بالسعرات جيداً، قد نقترح زيادة 150 سعرة يومياً.';else if(m.change<=SMART.targetMax)advice='ممتاز: معدل الزيادة ضمن الهدف. استمر دون تغيير.';else if(m.change<=SMART.highLimit)advice='الزيادة أعلى قليلاً من الهدف. نراقب أسبوعاً آخر ومحيط الخصر قبل أي تعديل.';else advice='الزيادة سريعة جداً. نقترح مراجعة السعرات والقياسات، ولا نزيدها أكثر.';}
+ $('#smartAdvice').textContent=advice;
+ const box=$('#proposalBox'),btn=$('#approveProposal'),rej=$('#rejectProposal');
+ let proposal=JSON.parse(localStorage.getItem('smartProposal')||'null');
+ const signature=m.change===null?'':m.change.toFixed(2)+'|'+m.recent.length+'|'+m.prior.length;
+ const reviewed=localStorage.getItem('smartReviewedSignature')||'';
+ if(!proposal && m.change!==null && signature!==reviewed){let delta=0,reason='';if(m.change<SMART.targetMin){delta=150;reason='زيادة السعرات بمقدار 150 سعرة يومياً لدعم الزيادة.';}else if(m.change>SMART.highLimit){delta=-100;reason='خفض السعرات بمقدار 100 سعرة يومياً لأن الزيادة أسرع من النطاق المحدد.';}if(delta){proposal={delta,reason,created:isoToday(),signature};localStorage.setItem('smartProposal',JSON.stringify(proposal));}else{localStorage.setItem('smartReviewedSignature',signature);}}
+ if(proposal){box.textContent='اقتراح بانتظار موافقتك: '+proposal.reason+' السعرات الجديدة: '+(calories+proposal.delta)+' سعرة يومياً.';btn.disabled=false;rej.disabled=false;}else{box.textContent='لا يوجد تعديل مقترح حالياً. '+(m.change===null?'أكمل أسبوعين من القياسات أولاً.':'استمر على السعرات الحالية.');btn.disabled=true;rej.disabled=true;}
+ const allEx=getArr('smartExercises'),ex=allEx.slice(-5).reverse();let progression='';if(allEx.length){const last=allEx[allEx.length-1],same=allEx.filter(x=>x.name===last.name).slice(-2);if(same.length===2&&same.every(x=>x.reps>=12))progression='<div class="notice">إنجاز جيد في '+last.name+': أكملت 12 تكراراً أو أكثر في آخر تسجيلين. إذا كانت الحركة بتكنيك سليم وبقيت لديك 1–2 تكرارات احتياطية، يمكنك اقتراح زيادة صغيرة في الوزن في الحصة القادمة.</div>';else progression='<p class="small">سجّل أداء الحصص التالية. لا ترفع الوزن إلا بعد إكمال التكرارات المطلوبة بتكنيك سليم.</p>';}$('#exerciseHistory').innerHTML=progression+(ex.length?'<h3>آخر الإنجازات</h3>'+ex.map(x=>`<div class="item">${x.name}: ${x.load} كغ × ${x.reps} — ${x.date}</div>`).join(''):'<p class="small">لم تسجل إنجازات بعد.</p>');
+}
+$('#saveDaily').onclick=()=>{const w=Number($('#dailyWeight').value),waist=Number($('#dailyWaist').value)||null;if(!w||w<30||w>200){alert('أدخل وزناً صحيحاً');return;}const a=getArr('smartDaily'),date=isoToday(),row={date,w,waist,adherent:$('#calorieAdherence').checked};const i=a.findIndex(x=>x.date===date);if(i>=0)a[i]=row;else a.push(row);localStorage.setItem('smartDaily',JSON.stringify(a));$('#dailyWeight').value='';$('#dailyWaist').value='';$('#calorieAdherence').checked=false;refreshSmart();alert('تم حفظ قياس اليوم.');};
+$('#saveExercise').onclick=()=>{const name=$('#exerciseName').value,load=Number($('#exerciseLoad').value),reps=Number($('#exerciseReps').value);if(!Number.isFinite(load)||load<0||!Number.isInteger(reps)||reps<1){alert('أدخل الوزن والتكرارات بشكل صحيح.');return;}const a=getArr('smartExercises');a.push({name,load,reps,date:isoToday()});localStorage.setItem('smartExercises',JSON.stringify(a));refreshSmart();alert('تم حفظ إنجاز التمرين.');};
+$('#approveProposal').onclick=()=>{const p=JSON.parse(localStorage.getItem('smartProposal')||'null');if(!p)return;const current=Number(localStorage.getItem('smartCalories')||SMART.initialCalories);localStorage.setItem('smartCalories',String(Math.max(1800,current+p.delta)));localStorage.setItem('smartReviewedSignature',p.signature||'');localStorage.setItem('smartProposal','null');refreshSmart();alert('تم تطبيق التعديل بموافقتك.');};
+$('#rejectProposal').onclick=()=>{const p=JSON.parse(localStorage.getItem('smartProposal')||'null');if(p)localStorage.setItem('smartReviewedSignature',p.signature||'');localStorage.setItem('smartProposal','null');refreshSmart();alert('تم رفض الاقتراح، وستبقى السعرات كما هي.');};
+refreshSmart();
 
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
