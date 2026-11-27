@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251d">
+<meta name="description" content="تطبيق متابعة التغذية والتمارين وزيادة الوزن">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<title>Mass 75 | رحلة زيادة الوزن</title>
+<style>
+:root{--bg:#0c1713;--panel:#14251e;--panel2:#1b3027;--text:#f3f7f4;--muted:#a8bbb0;--accent:#8fe0a8;--line:#294237;--warn:#ffd18a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10251d,#0b1411 65%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:25px 18px 18px;background:radial-gradient(circle at 85% 10%,#28543d,transparent 45%)}
+h1{font-size:27px;margin:0 0 6px}p{line-height:1.6}.muted{color:var(--muted)}.wrap{max-width:760px;margin:auto;padding:0 14px 32px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}
+.stat{font-size:25px;font-weight:800;color:var(--accent)}.small{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0c1713ee;z-index:3}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--accent);color:#10251d;border-color:var(--accent)}
+section{display:none}section.active{display:block}h2{font-size:19px;margin:8px 0 12px}h3{font-size:16px;margin:5px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:12px;border-radius:20px;background:#234333;padding:5px 9px;color:var(--accent)}
+input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0e1b15;color:var(--text);font:inherit;margin:6px 0 10px}
+label{font-size:13px;color:var(--muted)}button,a{cursor:pointer}a{color:var(--accent);text-decoration:none}a.link{display:inline-block;padding:8px 10px;background:#203b2d;border-radius:10px;margin:5px 4px 0 0}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.check{display:flex;gap:10px;align-items:center}.check input{width:19px;height:19px;margin:0;accent-color:#8fe0a8}
+.progress{height:9px;background:#263c31;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.notice{border-right:3px solid var(--warn);padding:10px 12px;background:#342b1d;border-radius:9px;color:#ffe6bd;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="pill">خطة التغذية والتمرين</div>
+  <h1>Mass 75 💪</h1>
+  <div class="muted">رحلتك نحو وزن أقوى وصحة أفضل</div>
+  <div class="grid" style="margin-top:18px">
+   <div class="card"><div class="small">وزنك الحالي</div><div class="stat" id="currentTop">63 كغ</div></div>
+   <div class="card"><div class="small">الهدف النهائي</div><div class="stat">75 كغ</div></div>
+   <div class="card"><div class="small">الطول</div><div class="stat">185 سم</div></div>
+   <div class="card"><div class="small">العمر</div><div class="stat">32 سنة</div></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<nav>
+ <button class="active" data-tab="home">الرئيسية</button><button data-tab="food">التغذية</button><button data-tab="workout">التمارين</button><button data-tab="reminders">التنبيهات</button><button data-tab="tracking">متابعة الوزن</button>
+</nav>
+
+<section id="home" class="active">
+ <div class="notice">هدف 75 كغ طويل المدى، وليس هدفاً آمناً خلال أقل من شهرين. الزيادة السريعة جداً قد تكون في معظمها دهوناً وماءً. ارفع السعرات تدريجياً وراقب متوسط وزنك.</div>
+ <div class="card">
+  <h2>ملخص اليوم</h2>
+  <div class="row"><span>إنجاز عادات اليوم</span><b id="doneText">0 من 5</b></div>
+  <div class="progress" style="margin:10px 0"><span id="dayProgress"></span></div>
+  <div id="dailyChecks"></div>
+ </div>
+ <div class="card">
+  <h2>أهداف البداية</h2>
+  <div class="grid">
+   <div><div class="small">السعرات المبدئية</div><b>2500–2600</b></div>
+   <div><div class="small">البروتين</div><b>110–125 غ</b></div>
+   <div><div class="small">المكمل</div><b>60 غ كبداية</b></div>
+   <div><div class="small">النوم</div><b>7–9 ساعات</b></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>جدول الأسبوع</h2>
+  <table><tr><th>اليوم</th><th>النشاط</th></tr>
+  <tr><td>السبت</td><td>جسم كامل A</td></tr><tr><td>الأحد</td><td>مشي خفيف وتعافٍ</td></tr>
+  <tr><td>الاثنين</td><td>جسم كامل B</td></tr><tr><td>الثلاثاء</td><td>راحة</td></tr>
+  <tr><td>الأربعاء</td><td>جسم كامل A</td></tr><tr><td>الخميس والجمعة</td><td>راحة</td></tr></table>
+ </div>
+</section>
+
+<section id="food">
+ <div class="card">
+  <h2>مواعيد الوجبات اليومية</h2>
+  <table><tr><th>الوقت</th><th>الوجبة</th></tr>
+  <tr><td>08:00</td><td>3 بيضات + خبز + موزة، أو شوفان بالحليب</td></tr>
+  <tr><td>10:30</td><td>زبادي + مكسرات أو سندويتش جبن</td></tr>
+  <tr><td>12:30</td><td>تونة/كبدة/لحم مع خبز، أو أرز/مكرونة باللحم</td></tr>
+  <tr><td>15:30</td><td>Critical Mass حسب الجرعة المتدرجة</td></tr>
+  <tr><td>17:30</td><td>أرز أو بطاطس أو فاصوليا + 150–200غ دجاج/لحم أو بيض</td></tr>
+  <tr><td>20:15</td><td>موزة + زبادي أو سندويتش خفيف قبل النادي</td></tr>
+  <tr><td>22:15</td><td>دجاج/تونة/لحم + أرز أو بطاطس بعد التمرين</td></tr></table>
+ </div>
+ <div class="card">
+  <h2>جرعة المكمل</h2>
+  <p>ابدأ بسكوب واحد تقريباً (60غ بحسب الملصق الظاهر على العبوة) يومياً لمدة أسبوعين، ثم قيّم الوزن والهضم ومجموع السعرات. لا تبدأ بالحصة الكاملة ذات 4 سكوبات. راجع الملصق الخلفي لتأكيد وزن السكوب وطريقة التحضير.</p>
+  <p class="small">اخلطه بالماء أولاً، وقلل الجرعة أو أوقفه إذا سبب اضطراباً هضمياً. المكمل ليس بديلاً عن الوجبات.</p>
+ </div>
+</section>
+
+<section id="workout">
+ <div class="card">
+  <h2>برنامج المبتدئ – أول 4 أسابيع</h2>
+  <p class="muted">ابدأ بأوزان خفيفة وتعلّم التقنية. إحماء 5–10 دقائق، واسترح 60–120 ثانية بين الجولات.</p>
+  <h3>السبت والأربعاء – الجسم كامل A</h3>
+  <div class="item">Chest Press Machine — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=chest+press+machine+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Lat Pulldown — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=lat+pulldown+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Leg Press — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=leg+press+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Seated Leg Curl — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=seated+leg+curl+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Shoulder Press Machine — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=shoulder+press+machine+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Plank — 2 × 20 ثانية<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=plank+exercise+proper+form">شرح التمرين ▶</a></div>
+  <hr style="border-color:#294237">
+  <h3>الاثنين – الجسم كامل B</h3>
+  <div class="item">Goblet Squat — 2 × 10<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=goblet+squat+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Seated Cable Row — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=seated+cable+row+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Incline Chest Press — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=incline+chest+press+machine+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Leg Extension — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=leg+extension+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Biceps Curl — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=dumbbell+biceps+curl+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Triceps Pushdown — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=triceps+pushdown+proper+form">شرح التمرين ▶</a></div>
+  <div class="notice" style="margin-top:12px">الأحد: مشي خفيف وإطالة. الثلاثاء والخميس والجمعة: راحة. لا تتمرن بأوزان قصوى مع قلة النوم أو الدوخة أو الإرهاق.</div>
+ </div>
+</section>
+
+<section id="reminders">
+ <div class="card">
+  <h2>تنبيهات الهاتف</h2>
+  <p class="muted">اسمح للتطبيق بإرسال الإشعارات، ثم فعّل المواعيد التي تريدها.</p>
+  <button class="btn primary" id="enableNotif">تفعيل إذن الإشعارات</button>
+  <div id="notifStatus" class="small" style="margin:10px 0">لم يتم طلب الإذن بعد.</div>
+  <label>وقت الفطور</label><input type="time" id="r1" value="08:00">
+  <label>وقت الوجبة الرئيسية</label><input type="time" id="r2" value="12:30">
+  <label>وقت المكمل</label><input type="time" id="r3" value="15:30">
+  <label>وقت الغداء</label><input type="time" id="r4" value="17:30">
+  <label>وقت النادي</label><input type="time" id="r5" value="21:00">
+  <label>وقت النوم المستهدف</label><input type="time" id="r6" value="23:30">
+  <button class="btn primary" id="saveReminders">حفظ التنبيهات</button>
+  <p class="small">ملاحظة تقنية: في هذه النسخة التجريبية، التنبيهات المجدولة تعمل عندما يكون التطبيق مفتوحاً. قد لا تصل إذا أُغلق التطبيق أو أوقف Android عمل المتصفح في الخلفية. للتنبيهات المضمونة حتى عند إغلاق التطبيق نحتاج نسخة Android أصلية بصلاحيات المنبهات.</p>
+ </div>
+</section>
+
+<section id="tracking">
+ <div class="card">
+  <h2>تسجيل الوزن</h2>
+  <label>وزنك اليوم بالكيلوغرام</label><input id="weightInput" type="number" min="30" max="200" step="0.1" placeholder="مثلاً 63.2">
+  <button class="btn primary" id="addWeight">حفظ الوزن</button>
+  <div id="weightHistory" style="margin-top:14px"></div>
+ </div>
+ <div class="card">
+  <h2>قاعدة المتابعة</h2>
+  <p>زن نفسك صباحاً بعد دخول الحمام وقبل الأكل، ويفضل 3 مرات أسبوعياً. قارن متوسط الأسبوع بمتوسط الأسبوع السابق، ولا تتخذ قراراً بناءً على قراءة يوم واحد.</p>
+ </div>
+</section>
+<footer>Mass 75 • نسخة أولية قابلة للتثبيت على Android</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');$('#'+b.dataset.tab).classList.add('active');
+}));
+const checks=['تناولت الفطور','أكملت الوجبات الأساسية','تناولت المكمل حسب الخطة','شربت الماء بانتظام','تمرنت أو التزمت بيوم الراحة'];
+const dayKey=()=>new Date().toISOString().slice(0,10);
+function renderChecks(){
+ const saved=JSON.parse(localStorage.getItem('checks_'+dayKey())||'[]');
+ $('#dailyChecks').innerHTML=checks.map((x,i)=>`<div class="item check"><input type="checkbox" data-i="${i}" ${saved.includes(i)?'checked':''}><span>${x}</span></div>`).join('');
+ $('#dailyChecks').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{
+  const a=[...$('#dailyChecks').querySelectorAll('input:checked')].map(x=>+x.dataset.i);
+  localStorage.setItem('checks_'+dayKey(),JSON.stringify(a));updateProgress();
+ }));
+ updateProgress();
+}
+function updateProgress(){const n=JSON.parse(localStorage.getItem('checks_'+dayKey())||'[]').length;$('#doneText').textContent=n+' من 5';$('#dayProgress').style.width=(n/5*100)+'%'}
+renderChecks();
+let timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function schedule(){
+ clearTimers();
+ const entries=[['r1','حان وقت الفطور'],['r2','حان وقت الوجبة الرئيسية'],['r3','موعد مكمل Critical Mass'],['r4','حان وقت الغداء'],['r5','موعد النادي والتمرين'],['r6','استعد للنوم؛ حاول إكمال 7–9 ساعات']];
+ const now=new Date();
+ entries.forEach(([id,msg])=>{
+  const v=$('#'+id).value;if(!v)return;const [h,m]=v.split(':').map(Number);
+  let t=new Date();t.setHours(h,m,0,0);if(t<=now)t.setDate(t.getDate()+1);
+  const ms=t-now;
+  timers.push(setTimeout(()=>{if('Notification'in window&&Notification.permission==='granted')new Notification('Mass 75',{body:msg,icon:'icon-192.png'});schedule()},ms));
+ });
+ localStorage.setItem('reminderTimes',JSON.stringify(entries.map(([id])=>[id,$('#'+id).value])));
+}
+$('#enableNotif').onclick=async()=>{
+ if(!('Notification'in window)){ $('#notifStatus').textContent='المتصفح لا يدعم إشعارات الويب.';return;}
+ const p=await Notification.requestPermission();$('#notifStatus').textContent=p==='granted'?'تم السماح بالإشعارات. احفظ المواعيد أدناه.':'لم يتم السماح بالإشعارات.';
+};
+$('#saveReminders').onclick=()=>{schedule();$('#notifStatus').textContent='تم حفظ المواعيد لهذه الجلسة. اترك التطبيق مفتوحاً حتى تعمل التنبيهات.'};
+const savedTimes=JSON.parse(localStorage.getItem('reminderTimes')||'null');if(savedTimes){savedTimes.forEach(([id,v])=>{if($( '#'+id))$('#'+id).value=v});}
+function history(){const a=JSON.parse(localStorage.getItem('weights')||'[]');$('#weightHistory').innerHTML=a.length?'<h3>سجل الوزن</h3>'+a.slice().reverse().map(x=>`<div class="item row"><span>${x.date}</span><b>${x.w} كغ</b></div>`).join(''):'<p class="muted">لم تسجل وزناً بعد.</p>';if(a.length)$('#currentTop').textContent=a[a.length-1].w+' كغ'}
+$('#addWeight').onclick=()=>{const w=Number($('#weightInput').value);if(!w||w<30||w>200){alert('أدخل وزناً صحيحاً');return;}const a=JSON.parse(localStorage.getItem('weights')||'[]');a.push({w,date:new Date().toLocaleDateString('ar-LY')});localStorage.setItem('weights',JSON.stringify(a));$('#weightInput').value='';history()};
+history();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
