@@ -36,6 +36,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;margin-top:12px;background:#000;border-radius:12px;overflow:hidden}
 .video-frame iframe{width:100%;height:100%;border:0}
 .check input{flex:0 0 auto}
+
+.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.meal-card{background:#1b3027;border:1px solid #294237;border-radius:14px;padding:9px;min-width:0}
+.meal-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;margin-bottom:7px}
+.exercise-thumb{width:100%;max-width:340px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin:8px 0}
+@media(min-width:600px){.meal-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -83,8 +89,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
  </div>
 </section>
 
-<section id="food">
- <div class="card">
+<section id="food"><div class="notice">صور الوجبات والكميات التقديرية محفوظة محلياً داخل التطبيق وتعمل دون إنترنت بعد تحميل نسخة التحديث.</div>
+ <div class="card"><h2>صور الوجبات والكميات التقريبية</h2><p class="small">الصور توضيحية، والكميات تقديرية ويمكن تعديلها حسب الشهية واحتياجك.</p><div class="meal-grid"><article class="meal-card"><img loading="eager" src="./meal-breakfast.svg" alt="الفطور"><b>الفطور</b><div class="small">3 بيضات + خبز 100غ + موزة</div></article><article class="meal-card"><img loading="eager" src="./meal-snack.svg" alt="وجبة خفيفة"><b>وجبة خفيفة</b><div class="small">زبادي 200غ + مكسرات 25غ</div></article><article class="meal-card"><img loading="eager" src="./meal-main.svg" alt="وجبة الظهر"><b>وجبة الظهر</b><div class="small">تونة 120غ أو لحم 150غ + خبز 100غ</div></article><article class="meal-card"><img loading="eager" src="./meal-mass.svg" alt="المكمل"><b>المكمل</b><div class="small">Critical Mass نحو 60غ كبداية، حسب ملصق العبوة</div></article><article class="meal-card"><img loading="eager" src="./meal-lunch.svg" alt="الغداء"><b>الغداء</b><div class="small">أرز مطبوخ 200غ + دجاج 150غ</div></article><article class="meal-card"><img loading="eager" src="./meal-preworkout.svg" alt="قبل النادي"><b>قبل النادي</b><div class="small">موزة 120غ + زبادي 150غ</div></article><article class="meal-card"><img loading="eager" src="./meal-postworkout.svg" alt="بعد النادي"><b>بعد النادي</b><div class="small">دجاج/تونة 150غ + بطاطس 250غ</div></article></div></div>
+<div class="card">
   <h2>مواعيد الوجبات اليومية</h2>
   <table><tr><th>الوقت</th><th>الوجبة</th></tr>
   <tr><td>08:00</td><td>3 بيضات + خبز + موزة، أو شوفان بالحليب</td></tr>
@@ -102,25 +109,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
  </div>
 </section>
 
-<section id="workout">
+<section id="workout"><div class="notice">الصور والعروض الحركية مدمجة داخل التطبيق، وبعد تثبيت التحديث وفتح التطبيق مرة مع اتصال الإنترنت ستبقى متاحة دون إنترنت.</div>
  <div class="card">
   <h2>برنامج المبتدئ – أول 4 أسابيع</h2>
   <p class="muted">ابدأ بأوزان خفيفة وتعلّم التقنية. إحماء 5–10 دقائق، واسترح 60–120 ثانية بين الجولات.</p>
   <h3>السبت والأربعاء – الجسم كامل A</h3>
-  <div class="item">Chest Press Machine — 2 × 12<br><button class="btn video-btn" data-start="421" data-query="chest+press+machine+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Lat Pulldown — 2 × 12<br><button class="btn video-btn" data-start="342" data-query="lat+pulldown+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Leg Press — 2 × 12<br><button class="btn video-btn" data-start="21" data-query="leg+press+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Seated Leg Curl — 2 × 12<br><button class="btn video-btn" data-start="129" data-query="seated+leg+curl+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Shoulder Press Machine — 2 × 12<br><button class="btn video-btn" data-start="553" data-query="shoulder+press+machine+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Plank — 2 × 20 ثانية<br><button class="btn video-btn" data-start="683" data-query="plank+exercise+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Chest Press Machine — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./chest-press.svg" alt="ضغط الصدر"><div class="small">دفع المقبضين للأمام ثم العودة ببطء</div><button class="btn video-btn" data-start="421" data-query="chest+press+machine+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Lat Pulldown — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./lat-pulldown.svg" alt="سحب علوي"><div class="small">اسحب المقبض نحو أعلى الصدر ثم ارفع بتحكم</div><button class="btn video-btn" data-start="342" data-query="lat+pulldown+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Leg Press — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./leg-press.svg" alt="ضغط الأرجل"><div class="small">ادفع المنصة دون قفل الركبتين ثم اثنِ الركبتين</div><button class="btn video-btn" data-start="21" data-query="leg+press+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Seated Leg Curl — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./leg-curl.svg" alt="ثني خلفية الفخذ"><div class="small">اثنِ الركبتين نحو الخلف ثم أعدهما ببطء</div><button class="btn video-btn" data-start="129" data-query="seated+leg+curl+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Shoulder Press Machine — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./shoulder-press.svg" alt="ضغط الكتف"><div class="small">ادفع المقبضين للأعلى ثم انزل بتحكم</div><button class="btn video-btn" data-start="553" data-query="shoulder+press+machine+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Plank — 2 × 20 ثانية<br><img class="exercise-thumb" loading="eager" src="./plank.svg" alt="بلانك"><div class="small">حافظ على خط مستقيم من الرأس إلى الكعب</div><button class="btn video-btn" data-start="683" data-query="plank+exercise+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
   <hr style="border-color:#294237">
   <h3>الاثنين – الجسم كامل B</h3>
-  <div class="item">Goblet Squat — 2 × 10<br><button class="btn video-btn" data-start="211" data-query="goblet+squat+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Seated Cable Row — 2 × 12<br><button class="btn video-btn" data-start="489" data-query="seated+cable+row+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Incline Chest Press — 2 × 12<br><button class="btn video-btn" data-start="421" data-query="incline+chest+press+machine+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Leg Extension — 2 × 12<br><button class="btn video-btn" data-start="351" data-video="kCs4Jj0X-Dc" data-query="leg+extension+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Biceps Curl — 2 × 12<br><button class="btn video-btn" data-start="38" data-video="in7PaeYlhrM" data-query="dumbbell+biceps+curl+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
-  <div class="item">Triceps Pushdown — 2 × 12<br><button class="btn video-btn" data-start="0" data-video="hkDgozYBKpw" data-query="triceps+pushdown+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Goblet Squat — 2 × 10<br><img class="exercise-thumb" loading="eager" src="./goblet-squat.svg" alt="سكوات كأس"><div class="small">انزل بالوركين ثم ادفع الأرض للوقوف</div><button class="btn video-btn" data-start="211" data-query="goblet+squat+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Seated Cable Row — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./cable-row.svg" alt="سحب أرضي"><div class="small">اسحب المقبض نحو البطن مع ثبات الظهر</div><button class="btn video-btn" data-start="489" data-query="seated+cable+row+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Incline Chest Press — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./incline-press.svg" alt="ضغط صدر مائل"><div class="small">ادفع للأعلى والأمام ثم عد ببطء</div><button class="btn video-btn" data-start="421" data-query="incline+chest+press+machine+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Leg Extension — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./leg-extension.svg" alt="تمديد الركبة"><div class="small">مد الركبتين ثم اخفض الوزن بتحكم</div><button class="btn video-btn" data-start="351" data-video="kCs4Jj0X-Dc" data-query="leg+extension+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Biceps Curl — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./biceps-curl.svg" alt="ثني البايسبس"><div class="small">ارفع الدمبل دون تحريك المرفقين</div><button class="btn video-btn" data-start="38" data-video="in7PaeYlhrM" data-query="dumbbell+biceps+curl+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
+  <div class="item">Triceps Pushdown — 2 × 12<br><img class="exercise-thumb" loading="eager" src="./triceps-pushdown.svg" alt="دفع الترايسبس"><div class="small">ادفع المقبض للأسفل مع تثبيت المرفقين</div><button class="btn video-btn" data-start="0" data-video="hkDgozYBKpw" data-query="triceps+pushdown+proper+form">▶ شاهد الحركة المتحركة دون إنترنت</button></div>
   <div class="notice" style="margin-top:12px">الأحد: مشي خفيف وإطالة. الثلاثاء والخميس والجمعة: راحة. لا تتمرن بأوزان قصوى مع قلة النوم أو الدوخة أو الإرهاق.</div>
  </div>
 </section>
@@ -130,6 +137,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <h2>تنبيهات الهاتف</h2>
   <p class="muted">اسمح للتطبيق بإرسال الإشعارات، ثم فعّل المواعيد التي تريدها.</p>
   <button class="btn primary" id="enableNotif">تفعيل إذن الإشعارات</button>
+   <button class="btn" id="testNotif" type="button">إرسال إشعار تجريبي الآن</button>
   <div id="notifStatus" class="small" style="margin:10px 0">لم يتم طلب الإذن بعد.</div>
   <label>وقت الفطور</label><input type="time" id="r1" value="08:00">
   <label>وقت الوجبة الرئيسية</label><input type="time" id="r2" value="12:30">
@@ -195,8 +203,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <div id="videoModal" class="video-modal" aria-hidden="true">
  <div class="video-box">
   <div class="row"><b>شرح التمرين</b><button class="btn" id="closeVideo">إغلاق ✕</button></div>
-  <div class="video-frame"><iframe id="exerciseVideo" src="" title="شرح التمرين" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="small">إذا لم يبدأ الفيديو، تأكد من اتصال الإنترنت أو افتحه من خيار YouTube داخل المشغل.</p>
+  <div class="video-frame" style="background:#14251e"><img id="exerciseDemo" alt="عرض توضيحي لحركة التمرين" style="width:100%;height:100%;object-fit:contain"></div>
+  <p class="small">هذا عرض حركي توضيحي محفوظ داخل التطبيق ويعمل دون إنترنت. اتبع تعليمات الحركة والتكنيك، وابدأ بوزن خفيف.</p>
  </div>
 </div>
 <footer>Mass 75 • نسخة أولية قابلة للتثبيت على Android</footer>
@@ -223,36 +231,62 @@ function updateProgress(){const n=JSON.parse(localStorage.getItem('checks_'+dayK
 renderChecks();
 let timers=[];
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+const reminderEntries=[['r1','حان وقت الفطور'],['r2','حان وقت الوجبة الرئيسية'],['r3','موعد مكمل Critical Mass'],['r4','حان وقت الغداء'],['r5','موعد النادي والتمرين'],['r6','استعد للنوم؛ حاول إكمال 7–9 ساعات']];
+async function sendAppNotification(title,body){
+ if(!('Notification'in window)||Notification.permission!=='granted')return false;
+ try{
+  if('serviceWorker'in navigator){
+   const reg=await navigator.serviceWorker.ready;
+   if(reg.showNotification){await reg.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',tag:'mass75-'+Date.now(),renotify:false});return true;}
+  }
+  new Notification(title,{body,icon:'./icon-192.png'});return true;
+ }catch(e){return false}
+}
 function schedule(){
  clearTimers();
- const entries=[['r1','حان وقت الفطور'],['r2','حان وقت الوجبة الرئيسية'],['r3','موعد مكمل Critical Mass'],['r4','حان وقت الغداء'],['r5','موعد النادي والتمرين'],['r6','استعد للنوم؛ حاول إكمال 7–9 ساعات']];
  const now=new Date();
- entries.forEach(([id,msg])=>{
-  const v=$('#'+id).value;if(!v)return;const [h,m]=v.split(':').map(Number);
+ reminderEntries.forEach(([id,msg])=>{
+  const v=$('#'+id).value;if(!v)return;
+  const [h,m]=v.split(':').map(Number);
   let t=new Date();t.setHours(h,m,0,0);if(t<=now)t.setDate(t.getDate()+1);
-  const ms=t-now;
-  timers.push(setTimeout(()=>{if('Notification'in window&&Notification.permission==='granted')new Notification('Mass 75',{body:msg,icon:'icon-192.png'});schedule()},ms));
+  timers.push(setTimeout(async()=>{await sendAppNotification('Mass 75',msg);schedule()},t-now));
  });
- localStorage.setItem('reminderTimes',JSON.stringify(entries.map(([id])=>[id,$('#'+id).value])));
+ localStorage.setItem('reminderTimes',JSON.stringify(reminderEntries.map(([id])=>[id,$('#'+id).value])));
+ localStorage.setItem('remindersEnabled','1');
+}
+function updateNotifStatus(){
+ const p=('Notification'in window)?Notification.permission:'unsupported';
+ $('#notifStatus').textContent=p==='granted'?'الإشعارات مسموحة. احفظ المواعيد، واسمح للتطبيق بالعمل في الخلفية من إعدادات Android.':p==='denied'?'الإشعارات محظورة من إعدادات المتصفح أو الهاتف.':'لم يتم منح الإذن بعد.';
 }
 $('#enableNotif').onclick=async()=>{
- if(!('Notification'in window)){ $('#notifStatus').textContent='المتصفح لا يدعم إشعارات الويب.';return;}
- const p=await Notification.requestPermission();$('#notifStatus').textContent=p==='granted'?'تم السماح بالإشعارات. احفظ المواعيد أدناه.':'لم يتم السماح بالإشعارات.';
+ if(!('Notification'in window)){ $('#notifStatus').textContent='هذا المتصفح لا يدعم إشعارات الويب.';return;}
+ const p=await Notification.requestPermission();updateNotifStatus();
+ if(p==='granted')await sendAppNotification('Mass 75','تم تفعيل الإشعارات بنجاح.');
 };
-$('#saveReminders').onclick=()=>{schedule();$('#notifStatus').textContent='تم حفظ المواعيد لهذه الجلسة. اترك التطبيق مفتوحاً حتى تعمل التنبيهات.'};
-const savedTimes=JSON.parse(localStorage.getItem('reminderTimes')||'null');if(savedTimes){savedTimes.forEach(([id,v])=>{if($( '#'+id))$('#'+id).value=v});}
+$('#testNotif').onclick=async()=>{
+ if(!('Notification'in window)||Notification.permission!=='granted'){alert('فعّل إذن الإشعارات أولاً.');return;}
+ const ok=await sendAppNotification('Mass 75 – اختبار','الإشعارات تعمل عندما يسمح النظام للتطبيق بإرسالها.');
+ if(!ok)alert('تعذر إرسال الإشعار. تحقق من إذن الإشعارات وإعدادات Android.');
+};
+$('#saveReminders').onclick=()=>{schedule();updateNotifStatus();$('#notifStatus').textContent+=' تم حفظ المواعيد. أثناء بقاء التطبيق مفتوحاً يعيد جدولة التنبيهات تلقائياً.'};
+const savedTimes=JSON.parse(localStorage.getItem('reminderTimes')||'null');
+if(savedTimes){savedTimes.forEach(([id,v])=>{if($('#'+id))$('#'+id).value=v});}
+updateNotifStatus();
+if(localStorage.getItem('remindersEnabled')==='1')schedule();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&localStorage.getItem('remindersEnabled')==='1')schedule()});
+window.addEventListener('pageshow',()=>{if(localStorage.getItem('remindersEnabled')==='1')schedule()});
 function history(){const a=JSON.parse(localStorage.getItem('weights')||'[]');$('#weightHistory').innerHTML=a.length?'<h3>سجل الوزن</h3>'+a.slice().reverse().map(x=>`<div class="item row"><span>${x.date}</span><b>${x.w} كغ</b></div>`).join(''):'<p class="muted">لم تسجل وزناً بعد.</p>';if(a.length)$('#currentTop').textContent=a[a.length-1].w+' كغ'}
 $('#addWeight').onclick=()=>{const w=Number($('#weightInput').value);if(!w||w<30||w>200){alert('أدخل وزناً صحيحاً');return;}const a=JSON.parse(localStorage.getItem('weights')||'[]');a.push({w,date:new Date().toLocaleDateString('ar-LY')});localStorage.setItem('weights',JSON.stringify(a));const sd=getArr('smartDaily'),dt=isoToday(),ix=sd.findIndex(x=>x.date===dt);if(ix>=0)sd[ix].w=w;else sd.push({date:dt,w,waist:null,adherent:false});localStorage.setItem('smartDaily',JSON.stringify(sd));$('#weightInput').value='';history();refreshSmart()};
 history();
 
-const videoModal=$('#videoModal'),videoFrame=$('#exerciseVideo');
-document.querySelectorAll('.video-btn').forEach(btn=>btn.addEventListener('click',()=>{
- const start=Number(btn.dataset.start||0);
- const videoId=btn.dataset.video||'oBs-PE34x7g';
- videoFrame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&start='+start+'&rel=0';
+const videoModal=$('#videoModal'),exerciseDemo=$('#exerciseDemo');
+const demoFiles=['chest-press.svg','lat-pulldown.svg','leg-press.svg','leg-curl.svg','shoulder-press.svg','plank.svg','goblet-squat.svg','cable-row.svg','incline-press.svg','leg-extension.svg','biceps-curl.svg','triceps-pushdown.svg'];
+document.querySelectorAll('.video-btn').forEach((btn,i)=>btn.addEventListener('click',()=>{
+ const img=btn.parentElement.querySelector('.exercise-thumb');
+ exerciseDemo.src=img?img.src:'./'+demoFiles[i%demoFiles.length];
  videoModal.classList.add('show');videoModal.setAttribute('aria-hidden','false');
 }));
-function closeVideo(){videoFrame.src='';videoModal.classList.remove('show');videoModal.setAttribute('aria-hidden','true')}
+function closeVideo(){exerciseDemo.src='';videoModal.classList.remove('show');videoModal.setAttribute('aria-hidden','true')}
 $('#closeVideo').addEventListener('click',closeVideo);
 videoModal.addEventListener('click',e=>{if(e.target===videoModal)closeVideo()});
 

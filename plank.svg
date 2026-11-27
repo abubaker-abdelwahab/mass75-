@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#203b2d"/><stop offset="1" stop-color="#0e1b15"/></linearGradient></defs>
+<rect width="640" height="360" rx="26" fill="url(#g)"/>
+<text x="320" y="48" fill="#f3f7f4" font-size="27" text-anchor="middle" font-family="Arial">بلانك</text>
+<path d="M90 285H550" stroke="#456454" stroke-width="8" stroke-linecap="round"/>
+<g stroke="#dcebe1" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <circle cx="300" cy="105" r="26" fill="#dcebe1" stroke="none"/>
+ <path d="M300 137 L300 218 L260 280 M300 218 L350 280"/>
+ <path d="M300 155 L250 190" />
+ <path class="moving" d="M300 155 L380 185" />
+</g>
+<g fill="none" stroke="#ffd18a" stroke-width="10" stroke-linecap="round">
+ <path d="M400 155 Q455 185 400 215" stroke-dasharray="12 12"/>
+ <path d="M420 200 L400 218 L394 190"/>
+</g>
+<rect x="45" y="300" width="550" height="42" rx="12" fill="#14251e"/>
+<text x="320" y="327" fill="#c8ddd0" font-size="19" text-anchor="middle" font-family="Arial">حافظ على خط مستقيم من الرأس إلى الكعب</text>
+<style>.moving{transform-origin:300px 155px;animation:move 1.8s ease-in-out infinite alternate}@keyframes move{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}</style>
+</svg>

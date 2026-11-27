@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" rx="24" fill="#14251e"/>
+<text x="320" y="45" fill="#f3f7f4" font-size="28" text-anchor="middle" font-family="Arial">بعد النادي</text>
+<circle cx="320" cy="190" r="125" fill="#e8ece8"/><circle cx="320" cy="190" r="105" fill="#fff"/>
+<path d="M320 190 L320 90 A100 100 0 0 1 410 245 Z" fill="#d98b5b"/>
+<path d="M320 190 L410 245 A100 100 0 0 1 230 265 Z" fill="#8bba72"/>
+<path d="M320 190 L230 265 A100 100 0 0 1 320 90 Z" fill="#d78a58"/>
+<circle cx="320" cy="190" r="22" fill="#f6d36f"/>
+<text x="320" y="338" fill="#c8ddd0" font-size="18" text-anchor="middle" font-family="Arial">دجاج/تونة 150غ + بطاطس 250غ</text>
+</svg>
