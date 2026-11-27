@@ -29,6 +29,12 @@ label{font-size:13px;color:var(--muted)}button,a{cursor:pointer}a{color:var(--ac
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.video-btn{margin:7px 0 2px;background:#203b2d;border-color:#355b46;color:var(--accent);font-size:13px}
+.video-modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:14px}
+.video-modal.show{display:flex}.video-box{width:min(100%,720px);background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;margin-top:12px;background:#000;border-radius:12px;overflow:hidden}
+.video-frame iframe{width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -100,20 +106,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <h2>برنامج المبتدئ – أول 4 أسابيع</h2>
   <p class="muted">ابدأ بأوزان خفيفة وتعلّم التقنية. إحماء 5–10 دقائق، واسترح 60–120 ثانية بين الجولات.</p>
   <h3>السبت والأربعاء – الجسم كامل A</h3>
-  <div class="item">Chest Press Machine — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=chest+press+machine+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Lat Pulldown — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=lat+pulldown+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Leg Press — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=leg+press+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Seated Leg Curl — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=seated+leg+curl+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Shoulder Press Machine — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=shoulder+press+machine+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Plank — 2 × 20 ثانية<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=plank+exercise+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Chest Press Machine — 2 × 12<br><button class="btn video-btn" data-start="421" data-query="chest+press+machine+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Lat Pulldown — 2 × 12<br><button class="btn video-btn" data-start="342" data-query="lat+pulldown+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Leg Press — 2 × 12<br><button class="btn video-btn" data-start="21" data-query="leg+press+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Seated Leg Curl — 2 × 12<br><button class="btn video-btn" data-start="129" data-query="seated+leg+curl+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Shoulder Press Machine — 2 × 12<br><button class="btn video-btn" data-start="553" data-query="shoulder+press+machine+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Plank — 2 × 20 ثانية<br><button class="btn video-btn" data-start="683" data-query="plank+exercise+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
   <hr style="border-color:#294237">
   <h3>الاثنين – الجسم كامل B</h3>
-  <div class="item">Goblet Squat — 2 × 10<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=goblet+squat+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Seated Cable Row — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=seated+cable+row+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Incline Chest Press — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=incline+chest+press+machine+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Leg Extension — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=leg+extension+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Biceps Curl — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=dumbbell+biceps+curl+proper+form">شرح التمرين ▶</a></div>
-  <div class="item">Triceps Pushdown — 2 × 12<br><a class="link" target="_blank" href="https://www.youtube.com/results?search_query=triceps+pushdown+proper+form">شرح التمرين ▶</a></div>
+  <div class="item">Goblet Squat — 2 × 10<br><button class="btn video-btn" data-start="211" data-query="goblet+squat+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Seated Cable Row — 2 × 12<br><button class="btn video-btn" data-start="489" data-query="seated+cable+row+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Incline Chest Press — 2 × 12<br><button class="btn video-btn" data-start="421" data-query="incline+chest+press+machine+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Leg Extension — 2 × 12<br><button class="btn video-btn" data-start="351" data-video="kCs4Jj0X-Dc" data-query="leg+extension+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Biceps Curl — 2 × 12<br><button class="btn video-btn" data-start="38" data-video="in7PaeYlhrM" data-query="dumbbell+biceps+curl+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
+  <div class="item">Triceps Pushdown — 2 × 12<br><button class="btn video-btn" data-start="0" data-video="hkDgozYBKpw" data-query="triceps+pushdown+proper+form">▶ شاهد الفيديو داخل التطبيق</button></div>
   <div class="notice" style="margin-top:12px">الأحد: مشي خفيف وإطالة. الثلاثاء والخميس والجمعة: راحة. لا تتمرن بأوزان قصوى مع قلة النوم أو الدوخة أو الإرهاق.</div>
  </div>
 </section>
@@ -147,6 +153,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <p>زن نفسك صباحاً بعد دخول الحمام وقبل الأكل، ويفضل 3 مرات أسبوعياً. قارن متوسط الأسبوع بمتوسط الأسبوع السابق، ولا تتخذ قراراً بناءً على قراءة يوم واحد.</p>
  </div>
 </section>
+
+<div id="videoModal" class="video-modal" aria-hidden="true">
+ <div class="video-box">
+  <div class="row"><b>شرح التمرين</b><button class="btn" id="closeVideo">إغلاق ✕</button></div>
+  <div class="video-frame"><iframe id="exerciseVideo" src="" title="شرح التمرين" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p class="small">إذا لم يبدأ الفيديو، تأكد من اتصال الإنترنت أو افتحه من خيار YouTube داخل المشغل.</p>
+ </div>
+</div>
 <footer>Mass 75 • نسخة أولية قابلة للتثبيت على Android</footer>
 </main>
 <script>
@@ -192,6 +206,18 @@ const savedTimes=JSON.parse(localStorage.getItem('reminderTimes')||'null');if(sa
 function history(){const a=JSON.parse(localStorage.getItem('weights')||'[]');$('#weightHistory').innerHTML=a.length?'<h3>سجل الوزن</h3>'+a.slice().reverse().map(x=>`<div class="item row"><span>${x.date}</span><b>${x.w} كغ</b></div>`).join(''):'<p class="muted">لم تسجل وزناً بعد.</p>';if(a.length)$('#currentTop').textContent=a[a.length-1].w+' كغ'}
 $('#addWeight').onclick=()=>{const w=Number($('#weightInput').value);if(!w||w<30||w>200){alert('أدخل وزناً صحيحاً');return;}const a=JSON.parse(localStorage.getItem('weights')||'[]');a.push({w,date:new Date().toLocaleDateString('ar-LY')});localStorage.setItem('weights',JSON.stringify(a));$('#weightInput').value='';history()};
 history();
+
+const videoModal=$('#videoModal'),videoFrame=$('#exerciseVideo');
+document.querySelectorAll('.video-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ const start=Number(btn.dataset.start||0);
+ const videoId=btn.dataset.video||'oBs-PE34x7g';
+ videoFrame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&start='+start+'&rel=0';
+ videoModal.classList.add('show');videoModal.setAttribute('aria-hidden','false');
+}));
+function closeVideo(){videoFrame.src='';videoModal.classList.remove('show');videoModal.setAttribute('aria-hidden','true')}
+$('#closeVideo').addEventListener('click',closeVideo);
+videoModal.addEventListener('click',e=>{if(e.target===videoModal)closeVideo()});
+
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
